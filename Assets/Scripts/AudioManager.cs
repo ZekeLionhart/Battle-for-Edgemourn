@@ -32,19 +32,14 @@ public class AudioManager : MonoBehaviour
     {
         if (sound == null) return;
         
-        if (data.muteAudio)
-        {
-            normalVolume = 0;
-            ApplyVolume();
-            return;
-        }
-
-        if (audioType == AudioTypes.BGM)
-            normalVolume = (data.bgmVolume / 10) * volumeModifier;
-        else
-            normalVolume = (data.sfxVolume / 10) * volumeModifier;
-
+        normalVolume = GetVolume(data, audioType) * volumeModifier;
         ApplyVolume();
+    }
+
+    public static float GetVolume(SettingsData data, AudioTypes type)
+    {
+        if (data.muteAudio) return 0f;
+        return (type == AudioTypes.BGM ? data.bgmVolume : data.sfxVolume) / 10f;
     }
 
     private void SetPauseVolume(float pauseMultiplier)

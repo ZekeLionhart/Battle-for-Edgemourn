@@ -1083,6 +1083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4837065739110187183}
+  - component: {fileID: 7285514927162239991}
   m_Layer: 0
   m_Name: Audio
   m_TagString: Untagged
@@ -2728,3 +2729,17 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 1010546101, guid: 203b912ba15c1f14dae58943a6d8d1e0, type: 3}
   m_PrefabInstance: {fileID: 8040306085581197612}
   m_PrefabAsset: {fileID: 0}
+
+--- !u!114 &7285514927162239991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7065741598859235150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dea5502528b43aeb06149170a6e0d34, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  capacity: 32

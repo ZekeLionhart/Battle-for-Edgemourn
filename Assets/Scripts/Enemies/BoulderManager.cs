@@ -4,7 +4,7 @@ public class BoulderManager : PoolableObject
 {
     [SerializeField] private Animator animator;
     [SerializeField] private Rigidbody2D rigidBody;
-    [SerializeField] private AudioSource hitSFX;
+    [SerializeField] private CombatSound hitSFX;
     [SerializeField] private ParticleSystem dustParticles;
 
     private int damage;
@@ -77,7 +77,6 @@ public class BoulderManager : PoolableObject
         inFlight = false;
         rigidBody.simulated = false;
         dustParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        hitSFX.Stop();
 
         ReleaseToPool();
     }

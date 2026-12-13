@@ -5,7 +5,7 @@ public class HealthManager : MonoBehaviour, IDamageable
 {
     public static HealthManager Instance { get; private set; }
 
-    [SerializeField] private AudioSource hitSfx;
+    [SerializeField] private CombatSound hitSfx;
     [SerializeField] private int maxHealth;
     private int currentHealth;
     private bool isAlive = true;

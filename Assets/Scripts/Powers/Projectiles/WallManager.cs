@@ -3,7 +3,7 @@ using UnityEngine;
 public class WallManager : PoolableObject, IDamageable
 {
     [SerializeField] private Animator animator;
-    [SerializeField] private AudioSource hitSfx;
+    [SerializeField] private CombatSound hitSfx;
     [SerializeField] private ParticleSystem[] particles;
 
     private int hitpoints = 100;

@@ -5,7 +5,7 @@ public class TrebuchetManager : EnemyBase
     [Header("--Individual Fields--")]
     [SerializeField] private BoulderManager boulderPrefab;
     [SerializeField] private Transform ammoSpawn;
-    [SerializeField] private AudioSource onReloadSfx;
+    [SerializeField] private CombatSound onReloadSfx;
 
     private PoolManager projectilePool;
 
@@ -46,11 +46,5 @@ public class TrebuchetManager : EnemyBase
         dir.y = dist;  // set elevation to 45 degrees
         float vel = Mathf.Sqrt(dist * Physics.gravity.magnitude);
 	    return vel * dir.normalized;  // returns Vector3 velocity
-    }
-
-    protected override void ReturnToPool()
-    {
-        onReloadSfx.Stop();
-        base.ReturnToPool();
     }
 }

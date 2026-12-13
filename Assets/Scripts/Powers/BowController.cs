@@ -5,7 +5,7 @@ public class BowController : PowerController
     [SerializeField] protected ArrowManager arrowPrefab;
     [SerializeField] protected BowShockwaveVFX bowShockwave;
     [SerializeField] protected PoolManager vfxPool;
-    [SerializeField] private AudioSource onPullSfx;
+    [SerializeField] private CombatSound onPullSfx;
     [SerializeField] protected float arrowSpeed;
     private int currentState = 0;
 

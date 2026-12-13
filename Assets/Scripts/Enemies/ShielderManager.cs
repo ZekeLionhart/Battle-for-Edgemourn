@@ -3,7 +3,7 @@ using UnityEngine;
 public class ShielderManager : EnemyBase
 {
     [Header("--Individual Fields--")]
-    [SerializeField] private AudioSource onDefendSfx;
+    [SerializeField] private CombatSound onDefendSfx;
 
     protected override float MultiplyDamage(DamageTypes damageType, float damageReceived)
     {
@@ -36,11 +36,5 @@ public class ShielderManager : EnemyBase
 
             return false;
         }
-    }
-
-    protected override void ReturnToPool()
-    {
-        onDefendSfx.Stop();
-        base.ReturnToPool();
     }
 }

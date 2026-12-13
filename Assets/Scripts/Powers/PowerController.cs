@@ -6,8 +6,7 @@ public class PowerController : MonoBehaviour
 {
     [SerializeField] protected Transform aimingPoint;
     [SerializeField] protected GameObject content;
-    [SerializeField] protected AudioSource wakeUpSfx;
-    [SerializeField] protected AudioSource wakeUpSfx2;
+    [SerializeField] protected CombatSound wakeUpSfx;
     [SerializeField] protected AudioSource idleSfx;
     [SerializeField] protected Animator animator;
     [SerializeField] protected PoolManager projectilePool;
@@ -116,9 +115,7 @@ public class PowerController : MonoBehaviour
         {
             isActive = true;
             content.SetActive(true);
-            wakeUpSfx.Play();
-            if (wakeUpSfx2 != null)
-                wakeUpSfx2.Play();
+            CombatAudio.Instance.Play(wakeUpSfx, this);
             if (idleSfx != null)
                 idleSfx.Play();
         }

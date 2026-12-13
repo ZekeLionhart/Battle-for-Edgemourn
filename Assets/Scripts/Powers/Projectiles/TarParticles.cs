@@ -12,12 +12,6 @@ public class TarParticles : PoolableObject
     private readonly List<TarSmokeVFX> activeSmoke = new();
 
     private PoolManager vfxPool;
-    private AudioSource[] sounds;
-
-    private void Awake()
-    {
-        sounds = GetComponentsInChildren<AudioSource>(true);
-    }
 
     public void Initialize(PoolManager vfxPool)
     {
@@ -60,9 +54,6 @@ public class TarParticles : PoolableObject
         collisionEvents.Clear();
 
         tarParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-
-        foreach (AudioSource sound in sounds)
-            sound.Stop();
 
         ReleaseToPool();
     }

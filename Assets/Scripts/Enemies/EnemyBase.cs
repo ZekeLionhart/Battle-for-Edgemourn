@@ -20,11 +20,12 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
     [SerializeField] protected ParticleSystem[] dustParticles;
 
     [Header("---------SFX---------")]
-    [SerializeField] private AudioSource[] onMoveSfx;
-    [SerializeField] private AudioSource onAttackSfx;
-    [SerializeField] private AudioSource onHitSfx;
-    [SerializeField] private AudioSource gruntSfx;
-    [SerializeField] private AudioSource onDeathSfx;
+    [SerializeField] private AudioSource[] onMoveSfx = System.Array.Empty<AudioSource>();
+    [SerializeField] private CombatSound movementSound;
+    [SerializeField] private CombatSound onAttackSfx;
+    [SerializeField] private CombatSound onHitSfx;
+    [SerializeField] private CombatSound gruntSfx;
+    [SerializeField] private CombatSound onDeathSfx;
 
     [Header("--------Stats--------")]
     [SerializeField] protected TargetTypes[] targets;
@@ -182,7 +183,6 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
         previousHit = power;
         previousHitUseId = power.UseId;
         damageReceived = MultiplyDamage(damageType, damageReceived);
-        onHitSfx.pitch = Random.Range(0.9f, 1.1f);
         if (damageType == DamageTypes.Pierce)
             onHitSfx.Play();
         currentHitpoints -= damageReceived;
@@ -197,7 +197,6 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
         }
         else if (gruntSfx != null && !isDead)
         {
-            gruntSfx.pitch = Random.Range(0.9f, 1.1f);
             gruntSfx.Play();
         }
     }
@@ -229,6 +228,12 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
 
     private void CallMovementSFX()
     {
+        if (movementSound != null)
+        {
+            CombatAudio.Instance.Play(movementSound, this);
+            return;
+        }
+
         foreach (AudioSource sfx in onMoveSfx)
         {
             sfx.pitch = Random.Range(0.9f, 1.1f);
@@ -238,6 +243,9 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
 
     private void StopMovementSFX()
     {
+        if (movementSound != null)
+            CombatAudio.Instance.StopSound(movementSound, this);
+
         foreach (AudioSource sfx in onMoveSfx)
             sfx.Stop();
     }
@@ -281,7 +289,6 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
         isDead = true;
         rigidBody.simulated = false;
         animator.SetTrigger(ParameterNames.OnHpEmpty);
-        onDeathSfx.pitch = Random.Range(0.9f, 1.1f);
         onDeathSfx.Play();
         OnEnemyDeath(scoreValue, VerifyEarlyKill(), this, scoreVFXOrigin);
     }
@@ -293,17 +300,7 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
         foreach (ParticleSystem particle in dustParticles)
             particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-        if (onMoveSfx != null)
-            foreach (AudioSource sfx in onMoveSfx)
-                sfx.Stop();
-        if (onAttackSfx)
-            onAttackSfx.Stop();
-        if (onHitSfx)
-            onHitSfx.Stop();
-        if (gruntSfx)
-            gruntSfx.Stop();
-        if (onDeathSfx)
-            onDeathSfx.Stop();
+        StopMovementSFX();
 
         ReleaseToPool();
     }
@@ -317,7 +314,6 @@ public class EnemyBase : PoolableObject, IDamageableEnemy, IArrowHitReceiver
     {
         if (onAttackSfx == null) return;
 
-        onAttackSfx.pitch = Random.Range(0.9f, 1.1f);
         onAttackSfx.Play();
     }
 

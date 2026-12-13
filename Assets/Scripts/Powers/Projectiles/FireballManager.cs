@@ -5,7 +5,7 @@ public class FireballManager : ProjectileManager
     [SerializeField] private Rigidbody2D rigidBody;
     [SerializeField] private ExplosionManager explosionPrefab;
     [SerializeField] private SpriteRenderer[] bodySprites;
-    [SerializeField] private AudioSource flightSFX;
+    [SerializeField] private CombatSound flightSFX;
     [SerializeField] private ParticleSystem sparks;
     [SerializeField] private ParticleSystem smoke;
     [SerializeField] private ParticleSystem muzzleSmoke;
@@ -52,6 +52,7 @@ public class FireballManager : ProjectileManager
         inFlight = true;
 
         gameObject.SetActive(true);
+        CombatAudio.Instance.Play(flightSFX, this);
         rigidBody.simulated = true;
         rigidBody.linearVelocity = velocity;
         rigidBody.angularVelocity = 0f;
@@ -78,7 +79,7 @@ public class FireballManager : ProjectileManager
         foreach (SpriteRenderer sprite in bodySprites)
             sprite.enabled = false;
 
-        flightSFX.Stop();
+        CombatAudio.Instance.StopSound(flightSFX, this);
         sparks.Stop(false, ParticleSystemStopBehavior.StopEmitting);
         smoke.Stop(false, ParticleSystemStopBehavior.StopEmitting);
     }

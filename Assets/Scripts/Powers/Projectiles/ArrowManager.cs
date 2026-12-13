@@ -1,5 +1,4 @@
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 public class ArrowManager : ProjectileManager
 {
@@ -14,8 +13,8 @@ public class ArrowManager : ProjectileManager
     [SerializeField] private Rigidbody2D rigidBody;
     [SerializeField] private CapsuleCollider2D defaultCollider;
     [SerializeField] private CapsuleCollider2D deflectCollider;
-    [SerializeField] private AudioSource arrowLooseSfx;
-    [SerializeField] private AudioSource groundHitSfx;
+    [SerializeField] private CombatSound arrowLooseSfx;
+    [SerializeField] private CombatSound groundHitSfx;
     [SerializeField] private float lifespan;
     [SerializeField] private TrailRenderer trailRenderer;
     [SerializeField, Min(0.1f)] private float maxFlightTime = 15f;
@@ -40,7 +39,6 @@ public class ArrowManager : ProjectileManager
 
         if (collision.collider.CompareTag(TagNames.Floor))
         {
-            groundHitSfx.pitch = Random.Range(0.9f, 1.1f);
             groundHitSfx.Play();
         }
 
@@ -116,7 +114,6 @@ public class ArrowManager : ProjectileManager
         trailRenderer.enabled = true;
         trailRenderer.Clear();
 
-        arrowLooseSfx.pitch = Random.Range(0.9f, 1.1f);
         arrowLooseSfx.Play();
     }
 
@@ -135,8 +132,6 @@ public class ArrowManager : ProjectileManager
 
         rigidBody.simulated = false;
         trailRenderer.enabled = false;
-        arrowLooseSfx.Stop();
-        groundHitSfx.Stop();
 
         ReleaseToPool();
     }
